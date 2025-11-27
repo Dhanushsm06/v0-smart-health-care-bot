@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Health Tips - Smart Healthcare Bot{% endblock %}
+
+{% block content %}
+<section class="health-tips-section">
+    <div class="container">
+        <div class="page-header">
+            <h1>Health Tips</h1>
+            <p>Discover tips and advice for a healthier lifestyle.</p>
+        </div>
+        
+        {% if tips_by_category %}
+            {% for category, tips in tips_by_category.items() %}
+            <div class="tips-category">
+                <h2 class="category-title">{{ category }}</h2>
+                <div class="tips-grid">
+                    {% for tip in tips %}
+                    <div class="tip-card">
+                        <h3>{{ tip.title }}</h3>
+                        <p>{{ tip.content }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="tips-category">
+                <h2 class="category-title">Nutrition</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>Eat a Balanced Diet</h3>
+                        <p>Include fruits, vegetables, whole grains, lean proteins, and healthy fats in your daily meals. Aim for at least 5 servings of fruits and vegetables per day.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Stay Hydrated</h3>
+                        <p>Aim for 8 glasses (64 oz) of water daily. Proper hydration supports all body functions and helps maintain energy levels.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tips-category">
+                <h2 class="category-title">Exercise</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>Stay Active Daily</h3>
+                        <p>Aim for at least 30 minutes of moderate exercise daily. This can include walking, cycling, swimming, or any activity you enjoy.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Strength Training</h3>
+                        <p>Include strength training exercises 2-3 times per week to build muscle mass and improve bone density.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tips-category">
+                <h2 class="category-title">Mental Health</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>Practice Mindfulness</h3>
+                        <p>Take 10 minutes daily to meditate or practice deep breathing. This helps reduce stress and improve mental clarity.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Stay Connected</h3>
+                        <p>Maintain social connections with friends and family. Strong relationships are vital for mental well-being.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tips-category">
+                <h2 class="category-title">Sleep</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>Get Quality Sleep</h3>
+                        <p>Adults need 7-9 hours of sleep per night. Maintain a consistent sleep schedule and create a relaxing bedtime routine.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Create a Sleep-Friendly Environment</h3>
+                        <p>Keep your bedroom cool, dark, and quiet. Avoid screens at least 1 hour before bedtime.</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

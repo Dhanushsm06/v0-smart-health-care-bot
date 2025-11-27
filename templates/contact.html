@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - Smart Healthcare Bot{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="container">
+        <div class="page-header">
+            <h1>Contact Us</h1>
+            <p>Have questions or feedback? We'd love to hear from you.</p>
+        </div>
+        
+        <div class="contact-content">
+            <div class="contact-form-container">
+                <h2>Send us a Message</h2>
+                <form action="{{ url_for('contact') }}" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="What is this regarding?">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+                <div class="info-card">
+                    <div class="info-item">
+                        <div class="info-icon">📧</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@healthbot.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Health Street<br>Medical City, MC 12345</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-section">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <h4>Is this bot a replacement for a doctor?</h4>
+                        <p>No, our chatbot provides general health information only. Always consult a healthcare professional for medical advice.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Is my data secure?</h4>
+                        <p>Yes, we take data privacy seriously. Your conversations and personal information are encrypted and secure.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>How accurate is the symptom checker?</h4>
+                        <p>Our symptom checker provides general guidance based on common conditions. It should not be used for self-diagnosis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

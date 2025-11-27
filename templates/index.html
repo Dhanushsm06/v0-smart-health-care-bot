@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Smart Healthcare Bot{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Your Smart Health Assistant</h1>
+        <p>Get instant health information, symptom guidance, and wellness tips powered by intelligent technology.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('chatbot') }}" class="btn btn-primary">Start Chatting</a>
+            <a href="{{ url_for('symptoms') }}" class="btn btn-secondary">Check Symptoms</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Our Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>24/7 Chat Support</h3>
+                <p>Get instant responses to your health queries anytime, anywhere with our intelligent chatbot.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Symptom Checker</h3>
+                <p>Describe your symptoms and receive possible conditions and recommendations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Health Tips</h3>
+                <p>Access a wealth of health tips on nutrition, exercise, mental health, and more.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Private & Secure</h3>
+                <p>Your health information is kept confidential and secure at all times.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Describe Symptoms</h3>
+                <p>Tell us how you're feeling or what symptoms you're experiencing.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Get Analysis</h3>
+                <p>Our intelligent system analyzes your input and provides relevant information.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Receive Guidance</h3>
+                <p>Get recommendations, health tips, and guidance on when to seek professional help.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="container">
+        <h2>Ready to Take Control of Your Health?</h2>
+        <p>Start a conversation with our healthcare bot today and get the guidance you need.</p>
+        <a href="{{ url_for('chatbot') }}" class="btn btn-primary btn-large">Start Now</a>
+    </div>
+</section>
+{% endblock %}

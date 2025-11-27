@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Symptoms - Smart Healthcare Bot{% endblock %}
+
+{% block content %}
+<section class="symptoms-section">
+    <div class="container">
+        <div class="page-header">
+            <h1>Symptom Checker</h1>
+            <p>Select a symptom to learn about possible conditions and recommendations.</p>
+        </div>
+        
+        <div class="symptoms-grid">
+            {% if symptoms %}
+                {% for symptom in symptoms %}
+                <div class="symptom-card">
+                    <h3>{{ symptom.symptom_name }}</h3>
+                    <p class="symptom-description">{{ symptom.description }}</p>
+                    <div class="symptom-details">
+                        <div class="detail-section">
+                            <h4>Possible Conditions</h4>
+                            <p>{{ symptom.possible_conditions }}</p>
+                        </div>
+                        <div class="detail-section">
+                            <h4>Recommendations</h4>
+                            <p>{{ symptom.recommendations }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="symptom-card">
+                    <h3>Headache</h3>
+                    <p class="symptom-description">Pain in the head or upper neck</p>
+                    <div class="symptom-details">
+                        <div class="detail-section">
+                            <h4>Possible Conditions</h4>
+                            <p>Tension headache, Migraine, Dehydration, Stress</p>
+                        </div>
+                        <div class="detail-section">
+                            <h4>Recommendations</h4>
+                            <p>Rest in a dark room, stay hydrated, take over-the-counter pain relievers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="symptom-card">
+                    <h3>Fever</h3>
+                    <p class="symptom-description">Body temperature above 98.6°F (37°C)</p>
+                    <div class="symptom-details">
+                        <div class="detail-section">
+                            <h4>Possible Conditions</h4>
+                            <p>Infection, Flu, Cold, COVID-19</p>
+                        </div>
+                        <div class="detail-section">
+                            <h4>Recommendations</h4>
+                            <p>Rest, stay hydrated, take fever reducers, seek medical help if above 103°F</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="symptom-card">
+                    <h3>Cough</h3>
+                    <p class="symptom-description">Sudden expulsion of air from lungs</p>
+                    <div class="symptom-details">
+                        <div class="detail-section">
+                            <h4>Possible Conditions</h4>
+                            <p>Common cold, Allergies, Asthma, Bronchitis</p>
+                        </div>
+                        <div class="detail-section">
+                            <h4>Recommendations</h4>
+                            <p>Stay hydrated, use honey for soothing, avoid irritants</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="symptom-card">
+                    <h3>Fatigue</h3>
+                    <p class="symptom-description">Extreme tiredness and lack of energy</p>
+                    <div class="symptom-details">
+                        <div class="detail-section">
+                            <h4>Possible Conditions</h4>
+                            <p>Poor sleep, Anemia, Depression, Thyroid issues</p>
+                        </div>
+                        <div class="detail-section">
+                            <h4>Recommendations</h4>
+                            <p>Get adequate sleep, exercise regularly, eat balanced diet</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="symptom-card">
+                    <h3>Nausea</h3>
+                    <p class="symptom-description">Feeling of sickness with urge to vomit</p>
+                    <div class="symptom-details">
+                        <div class="detail-section">
+                            <h4>Possible Conditions</h4>
+                            <p>Food poisoning, Motion sickness, Pregnancy, Medication side effects</p>
+                        </div>
+                        <div class="detail-section">
+                            <h4>Recommendations</h4>
+                            <p>Eat bland foods, stay hydrated, rest, avoid strong odors</p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="disclaimer-box">
+            <h3>Important Disclaimer</h3>
+            <p>This symptom checker is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
